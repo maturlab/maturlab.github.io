@@ -15,7 +15,8 @@ Site [Astro](https://astro.build) ile yapılmıştır ve GitHub Pages'te ücrets
 | Özgeçmiş PDF'i | `public/cv/` |
 | Proje eklemek/düzenlemek | `src/content/projects/proje-adi.md` |
 | Proje görseli | `src/content/projects/gorseller/` |
-| Yayın eklemek | `src/data/publications.yaml` |
+| Yayın eklemek (elle) | `src/data/publications.yaml` |
+| Otomatik bulunan yayınlar | `src/data/yeni-yayinlar/` |
 | Haber eklemek | `src/data/news.yaml` |
 | Adres, e-posta, harita | `src/lib/site.ts` |
 | Menü ve sabit yazılar (TR/EN) | `src/i18n.ts` |
@@ -37,6 +38,19 @@ Bir öğrenci mezun olduğunda `role: alumni` ve `graduated: "2027 · Yüksek Li
 `src/content/projects/` içindeki bir proje dosyasını (ör. `kohezin-kondensin-seleksiyon.md`) kopyalayıp doldurun. `summary` (özet) yazılan projelerin kendi sayfası olur; yazılmayanlar "Tamamlanan projeler" listesinde tek satır görünür. COST gibi ağlar için `kind: network` yazın.
 `members` listesine kişi dosyalarının adlarını yazın (ör. `[ferhat-matur, ayse-yilmaz]`). Proje o kişilerin özgeçmiş sayfasında da otomatik görünür.
 Ana sayfada gösterilecek projeler için `featured: true` yazın.
+
+### Yeni yayınların otomatik bulunması
+
+Her pazartesi Crossref ve OpenAlex taranır. Sitede olmayan her yayın için **Pull requests** sekmesinde bir onay isteği açılır:
+
+- **Merge pull request**: yayın siteye eklenir.
+- **Close pull request**: yayın eklenmez ve bir daha önerilmez.
+
+Ön baskılar ve hakem raporları önerilmez. Crossref'te kaydı olmayan (ör. DOI'siz) yayınları elle ekleyin.
+Bir lab üyesinin de taranması için kişi dosyasına ORCID bağlantısını yazın (`links:` altında `orcid: https://orcid.org/...`) ve `citationNames` alanını doldurun.
+Beklemeden taramak için: **Actions → Yeni yayınları tara → Run workflow**.
+
+İlk kurulumda bir kez: **Settings → Actions → General → Workflow permissions** altında **Allow GitHub Actions to create and approve pull requests** kutusunu işaretleyin. **Settings → Secrets and variables → Actions → New repository secret** ile `OPENALEX_API_KEY` adıyla OpenAlex anahtarını ekleyin (isteğe bağlı, kotayı artırır). Anahtarı hiçbir dosyaya yazmayın.
 
 ### İki dil
 
