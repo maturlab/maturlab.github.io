@@ -1,0 +1,29 @@
+# Her pazartesi Crossref ve OpenAlex'te yeni yayın arar ve her biri için onay isteği (pull request) açar.
+# Elle çalıştırmak için: Actions → Yeni yayınları tara → Run workflow
+name: Yeni yayınları tara
+
+on:
+  schedule:
+    - cron: '23 5 * * 1' # pazartesi 08.23 (Türkiye saati)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: yayin-tara
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/yayin-tara.mjs --pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
