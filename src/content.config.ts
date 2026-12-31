@@ -91,19 +91,27 @@ const projects = defineCollection({
     }),
 });
 
+const publicationSchema = z.object({
+  authors: z.string(),
+  year: z.number(),
+  title: z.string(),
+  journal: z.string(),
+  volume: z.string().optional(),
+  pages: z.string().optional(),
+  doi: z.string().optional(),
+  url: z.string().optional(),
+  type: z.enum(['article', 'chapter', 'book', 'conference', 'thesis']).default('article'),
+});
+
 const publications = defineCollection({
   loader: file('./src/data/publications.yaml'),
-  schema: z.object({
-    authors: z.string(),
-    year: z.number(),
-    title: z.string(),
-    journal: z.string(),
-    volume: z.string().optional(),
-    pages: z.string().optional(),
-    doi: z.string().optional(),
-    url: z.string().optional(),
-    type: z.enum(['article', 'chapter', 'book', 'conference', 'thesis']).default('article'),
-  }),
+  schema: publicationSchema,
+});
+
+// Otomatik taramanın bulduğu ve onaylanan yayınlar (her yayın ayrı dosya)
+const newPublications = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/data/yeni-yayinlar' }),
+  schema: publicationSchema,
 });
 
 const news = defineCollection({
@@ -115,4 +123,4 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { people, projects, publications, news };
+export const collections = { people, projects, publications, newPublications, news };
