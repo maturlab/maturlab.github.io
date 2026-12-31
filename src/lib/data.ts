@@ -33,7 +33,8 @@ export async function getProjects() {
 }
 
 export async function getPublications() {
-  return (await getCollection('publications')).sort(
+  const approved = (await getCollection('newPublications')) as unknown as CollectionEntry<'publications'>[];
+  return [...(await getCollection('publications')), ...approved].sort(
     (a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title),
   );
 }
